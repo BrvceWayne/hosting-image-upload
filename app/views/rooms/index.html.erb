@@ -1,0 +1,29 @@
+<div class="container">
+  <h1 class="text-center my-5">Nos chambres</h1>
+
+  <% @hotels.each do |hotel| %>
+    <div class="hotel-section">
+      <div class="hotel-header">
+        <h2><%= hotel.name %></h2>
+        <p><%= hotel.address %></p>
+      </div>
+
+      <div class="cards">
+        <% hotel.rooms.each do |room| %>
+          <%= link_to room_path(room), style: "text-decoration: none; color: inherit;" do %>
+            <div class="card-trip">
+              <img src="https://www.yonder.fr/sites/default/files/destinations/Aman%20New%20York%2C%20USA%20-%20Accommodation%2C%205th%20Avn%20Junior%20Suite%2C%20Twin%20beds_37148.jpg" />
+              <div class="card-trip-infos">
+                <div>
+                  <h2>Chambre <%= room.id %></h2>
+                  <p><%= room.capacity %> personne(s)</p>
+                </div>
+                <h2 class="card-trip-pricing"><%= room.daily_price %> €</h2>
+              </div>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

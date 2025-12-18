@@ -1,0 +1,36 @@
+<div class="container">
+  <%= link_to "← Retour aux chambres", rooms_path, class: "btn btn-light mb-4" %>
+
+  <div class="row">
+    <div class="col-md-7">
+      <img src="https://www.yonder.fr/sites/default/files/destinations/Aman%20New%20York%2C%20USA%20-%20Accommodation%2C%205th%20Avn%20Junior%20Suite%2C%20Twin%20beds_37148.jpg" class="img-fluid rounded shadow" />
+    </div>
+
+    <div class="col-md-5">
+      <h1>Chambre <%= @room.id %></h1>
+      <p class="text-muted"><%= @room.hotel.name %></p>
+
+      <ul class="list-unstyled mt-4">
+        <li><strong>Capacité :</strong> <%= @room.capacity %> personne(s)</li>
+        <li><strong>Prix :</strong> <%= @room.daily_price %> € / nuit</li>
+      </ul>
+
+      <hr>
+
+      <h4>Réserver cette chambre</h4>
+
+      <%= simple_form_for [@room, @booking] do |f| %>
+        <div class="row">
+          <div class="col-6">
+            <%= f.input :start_date, as: :string, label: "Arrivée", input_html: { id: "start-date", class: "form-control", placeholder: "Date d'arrivée" } %>
+          </div>
+          <div class="col-6">
+            <%= f.input :end_date, as: :string, label: "Départ", input_html: { id: "end-date", class: "form-control", placeholder: "Date de départ" } %>
+          </div>
+        </div>
+
+        <%= f.submit "Réserver", class: "btn btn-primary w-100 mt-3" %>
+      <% end %>
+    </div>
+  </div>
+</div>
